@@ -61,7 +61,7 @@
 
 ## 在本地验证报告工具
 
-在仓库根目录运行下列命令。Python 测试覆盖样本数据和报告生成，Node.js 测试覆盖 HTML 模板脚本。其他技能的 `tests/test-cases.md` 是评测用例说明，不是这两条命令执行的测试。
+在仓库根目录运行下列命令。第一条需要 Python 3，覆盖样本数据和报告生成。第二条需要支持 `node:test` 和 `node --test` 的 Node.js，覆盖 HTML 模板脚本；无需安装 npm 包。其他技能的 `tests/test-cases.md` 是评测用例说明，不是这两条命令执行的测试。
 
 ```bash
 python3 -m unittest discover -s products/02-data-report-pro/scripts/tests -v
