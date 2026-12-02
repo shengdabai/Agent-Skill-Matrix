@@ -1,6 +1,16 @@
-# 27 · Agent Skill 产品矩阵
+# Agent Skill 产品矩阵
 
-> 用《图解 Skill：AI 提效实战指南》(宝玉/图灵)的核心理念,从 10 个产品原型中评分选出最佳 3 个,完成全链路开发并通过审核测评——**3 个 Agent Skill 工程候选包；平台适配、实际效果及商业需求仍须分别验证**。
+三个可以独立评估的 Agent Skill 候选包：把素材整理成小红书笔记，把表格分析整理成 HTML 报告，或把工作经历改写成简历要点。仓库也保留了从 10 个想法筛选到这三个候选包的评分依据。
+
+## 从哪一个开始
+
+| 如果你想…… | 先看这里 |
+| --- | --- |
+| 把一段素材写成小红书笔记初稿 | [小红书文案](products/01-xhs-hit-copywriter/README.md) |
+| 从 Excel 或 CSV 生成可打开的分析报告 | [数据分析报告](products/02-data-report-pro/README.md) |
+| 把经历改写成具体成果，不编造指标 | [简历 STAR 优化](products/03-resume-star-optimizer/README.md) |
+
+先读所选包的 README，再查看同目录的 `SKILL.md` 和 `tests/test-cases.md`。首次评估请用合成表格或虚构经历，不要上传客户数据或真实简历。发布检查清单是候选包的准备材料，不代表已经上架或通过平台审核。
 
 ## 这是什么
 
@@ -13,21 +23,11 @@
 - 禁止清单 + 踩坑点 + 安全约束
 - 评测题库(`tests/`,与 SKILL.md 分离)+ 发布前检查清单
 
-## 目录结构
+## 仓库导航
 
-```
-27-AgentSkill产品矩阵/
-├── README.md                      ← 本文件
-├── 00-原型设计/
-│   └── 原型设计与评分.md           ← 10 原型 + 7 维评分 rubric + 选 top3
-├── products/                      ← 全链路开发的 3 个可发布技能包
-│   ├── 01-xhs-hit-copywriter/      小红书爆款文案(约束+模板型)
-│   ├── 02-data-report-pro/         数据分析报告(流程型,V1→V3)
-│   └── 03-resume-star-optimizer/   简历 STAR 优化(流程+约束型)
-├── _review/
-│   └── 审核报告.md                 ← 对照书中标准 9 项的发布就绪度审核(3 个全 PASS)
-└── .omc/plans/27-todo.md          ← 执行账本(可恢复)
-```
+- [原型设计与评分](00-原型设计/原型设计与评分.md)：10 个候选方案、7 个评分维度和入选理由。
+- [技能包](products/)：每个包都有自己的入口、参考资料和评测用例。
+- [历史审核报告](_review/审核报告.md)：记录了结构检查结果，不代表平台准入或真实使用效果。
 
 ## 10 进 3:评分结果
 
@@ -58,6 +58,15 @@
 - **技能装的经验**:STAR 模型、量化追问清单、强动词库、ATS 关键词对齐、不编造红线。
 - **特色**:量化追问设为强制人工确认点,缺数据则标注待补、绝不编造(书"可容错"标杆)。
 - **上架**:扣子 / ClawHub　**变现**:商店付费 / 单次润色。
+
+## 在本地验证报告工具
+
+在仓库根目录运行下列命令。Python 测试覆盖样本数据和报告生成，Node.js 测试覆盖 HTML 模板脚本。其他技能的 `tests/test-cases.md` 是评测用例说明，不是这两条命令执行的测试。
+
+```bash
+python3 -m unittest discover -s products/02-data-report-pro/scripts/tests -v
+node --test products/02-data-report-pro/scripts/tests/test_template_runtime.js
+```
 
 ## 审核结论
 
