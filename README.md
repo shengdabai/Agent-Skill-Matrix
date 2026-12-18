@@ -23,11 +23,15 @@
 - 禁止清单 + 踩坑点 + 安全约束
 - 评测题库(`tests/`,与 SKILL.md 分离)+ 发布前检查清单
 
-## 仓库导航
+## 仓库导航与目录结构
 
-- [原型设计与评分](00-原型设计/原型设计与评分.md)：10 个候选方案、7 个评分维度和入选理由。
-- [技能包](products/)：每个包都有自己的入口、参考资料和评测用例。
-- [历史审核报告](_review/审核报告.md)：记录了结构检查结果，不代表平台准入或真实使用效果。
+| 路径 | 说明 |
+| --- | --- |
+| [`00-原型设计/原型设计与评分.md`](00-原型设计/原型设计与评分.md) | 10 个候选方案、7 个评分维度与入选理由 |
+| [`products/01-xhs-hit-copywriter/`](products/01-xhs-hit-copywriter/) | 小红书爆款文案技能包（`SKILL.md`、`references/`、`tests/`、`PUBLISH-CHECKLIST.md`） |
+| [`products/02-data-report-pro/`](products/02-data-report-pro/) | 数据分析报告技能包（含 `sample/`、`scripts/build_sample_data.py`、`scripts/render_report.py` 与自动化测试） |
+| [`products/03-resume-star-optimizer/`](products/03-resume-star-optimizer/) | 简历 STAR 优化技能包（`SKILL.md`、`references/`、`tests/`、`PUBLISH-CHECKLIST.md`） |
+| [`_review/审核报告.md`](_review/审核报告.md) | 历史结构检查报告（不代表平台准入或真实使用效果） |
 
 ## 10 进 3:评分结果
 
@@ -81,3 +85,7 @@ node --test products/02-data-report-pro/scripts/tests/test_template_runtime.js
 ## 2026-10-02 验证口径
 
 历史评分用于内部排序，不能代表真实收益或用户采用。此次工具链维护实际复用了 Toolforge 的 verify-done 对工作台测试与交付记录做读回，并通过反例拒绝虚构的“全部生产部署与真实买方验收完成”。这只证明该具体检查有用，不证明本目录三个技能的内容效果。
+
+## 许可
+
+本项目采用 [MIT License](LICENSE) 开源许可。
