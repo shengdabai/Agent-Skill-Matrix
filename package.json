@@ -1,0 +1,11 @@
+{
+  "name": "agent-skill-matrix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verification harness and commercial launch kit for the Agent Skill Matrix.",
+  "scripts": {
+    "verify:matrix": "node scripts/verify-matrix.mjs",
+    "verify:urls": "node scripts/verify-matrix.mjs --check-urls",
+    "test": "node scripts/verify-matrix.mjs && node --test test/verify-matrix.test.mjs products/02-data-report-pro/scripts/tests/test_template_runtime.js"
+  }
+}
