@@ -31,6 +31,8 @@
 | [`products/01-xhs-hit-copywriter/`](products/01-xhs-hit-copywriter/) | 小红书爆款文案技能包（`SKILL.md`、`references/`、`tests/`、`PUBLISH-CHECKLIST.md`） |
 | [`products/02-data-report-pro/`](products/02-data-report-pro/) | 数据分析报告技能包（含 `sample/`、`scripts/build_sample_data.py`、`scripts/render_report.py` 与自动化测试） |
 | [`products/03-resume-star-optimizer/`](products/03-resume-star-optimizer/) | 简历 STAR 优化技能包（`SKILL.md`、`references/`、`tests/`、`PUBLISH-CHECKLIST.md`） |
+| [`scripts/verify-matrix.mjs`](scripts/verify-matrix.mjs) | 全矩阵自动化核验脚本（frontmatter、打包完整性、密钥/PII、合规红线与 HTTPS 外链校验） |
+| [`docs/COMMERCIAL-LAUNCH-KIT.md`](docs/COMMERCIAL-LAUNCH-KIT.md) | 商业上架与分发套件（Gumroad / YouMind / GitHub 文案、定价阶梯与定制服务入口） |
 | [`_review/审核报告.md`](_review/审核报告.md) | 历史结构检查报告（不代表平台准入或真实使用效果） |
 
 ## 10 进 3:评分结果
@@ -68,6 +70,9 @@
 在仓库根目录运行下列命令。已验证的环境是 Python 3.13 和 Node.js 24.14；这里不声明最低兼容版本。Python 测试覆盖样本数据和报告生成，需要能在临时目录创建符号链接。Node.js 测试覆盖 HTML 模板脚本，无需安装 npm 包。其他技能的 `tests/test-cases.md` 是评测用例说明，不是这两条命令执行的测试。
 
 ```bash
+npm test
+npm run verify:urls
+python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s products/02-data-report-pro/scripts/tests -v
 node --test products/02-data-report-pro/scripts/tests/test_template_runtime.js
 ```
